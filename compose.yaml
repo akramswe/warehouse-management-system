@@ -1,0 +1,32 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-LocalAdmin123}
+      APP_USER: warehouse
+      APP_USER_PASSWORD: ${DB_PASSWORD:-LocalWarehouse123}
+    ports:
+      - "127.0.0.1:1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+      - ./database/sql:/warehouse-sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+  app:
+    build: .
+    environment:
+      DB_URL: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+      DB_USER: warehouse
+      DB_PASSWORD: ${DB_PASSWORD:-LocalWarehouse123}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      oracle:
+        condition: service_healthy
+volumes:
+  oracle-data:

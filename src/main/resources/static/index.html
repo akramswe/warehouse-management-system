@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Management | Washim</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap"><p class="eyebrow">WAREHOUSE OPERATIONS</p><h1>Warehouse Management</h1><p>Receive stock, reserve items and manage picking tasks.</p></div></header>
+  <main class="wrap">
+    <div class="metrics">
+      <article><span>Units in stock</span><strong id="onHand">—</strong></article>
+      <article><span>Reserved units</span><strong id="reserved">—</strong></article>
+      <article><span>Available units</span><strong id="available">—</strong></article>
+      <article><span>Open tasks</span><strong id="openTasks">—</strong></article>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section>
+      <div class="section-heading"><h2>Inventory</h2><button id="refresh" type="button" class="secondary">Refresh</button></div>
+      <div class="table-scroll"><table><thead><tr><th>SKU</th><th>Product</th><th>Location</th><th>On hand</th><th>Reserved</th><th>Available</th></tr></thead><tbody id="inventory"></tbody></table></div>
+    </section>
+    <div class="forms">
+      <section><h2>Receive stock</h2><form id="receiveForm">
+        <label>Product<select name="sku" required></select></label>
+        <label>Storage location<select name="locationCode" required></select></label>
+        <label>Quantity<input name="quantity" type="number" min="1" max="1000000" required></label>
+        <button>Receive stock</button>
+      </form></section>
+      <section><h2>Create a picking task</h2><form id="pickForm">
+        <label>Product<select name="sku" required></select></label>
+        <label>Storage location<select name="locationCode" required></select></label>
+        <label>Quantity<input name="quantity" type="number" min="1" max="1000000" required></label>
+        <button>Create task</button>
+      </form></section>
+    </div>
+    <section><h2>Picking tasks</h2>
+      <div class="table-scroll"><table><thead><tr><th>ID</th><th>SKU</th><th>Location</th><th>Quantity</th><th>Status</th><th>Actions</th></tr></thead><tbody id="tasks"></tbody></table></div>
+    </section>
+    <div class="forms">
+      <section><h2>Add product</h2><form id="productForm"><label>SKU<input name="sku" maxlength="40" pattern="[A-Z0-9\-]+" placeholder="BOX-400" required></label><label>Product name<input name="name" maxlength="120" required></label><button>Add product</button></form></section>
+      <section><h2>Add storage location</h2><form id="locationForm"><label>Location code<input name="code" maxlength="40" pattern="[A-Z0-9\-]+" placeholder="C-03" required></label><label>Description<input name="description" maxlength="120" required></label><button>Add location</button></form></section>
+    </div>
+    <footer>Warehouse Management · Washim · Personal portfolio project</footer>
+  </main>
+</body>
+</html>
